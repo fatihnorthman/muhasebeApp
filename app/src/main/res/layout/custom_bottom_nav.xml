@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
+    <!-- Glassmorphism arka plan kartı -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/navCard"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:backgroundTint="@color/nav_background"
+        app:cardCornerRadius="40dp"
+        app:cardElevation="24dp"
+        android:layout_marginHorizontal="12dp">
+
+        <!-- Gradient overlay için View -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/nav_gradient_overlay" />
+
+        <LinearLayout
+            android:id="@+id/customBottomNav"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="5"
+            android:paddingHorizontal="16dp">
+
+            <!-- Ana Sayfa -->
+            <LinearLayout
+                android:id="@+id/navHome"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/nav_item_selector"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/iconHome"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:src="@drawable/ic_home_filled"
+                    app:tint="@color/nav_icon_tint"
+                    android:scaleType="centerInside" />
+
+            </LinearLayout>
+
+            <!-- Keşfet -->
+            <LinearLayout
+                android:id="@+id/navExplore"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/nav_item_selector"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/iconExplore"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_explore_outline"
+                    app:tint="@color/nav_icon_inactive"
+                    android:scaleType="centerInside" />
+
+            </LinearLayout>
+
+            <!-- Ekle butonu (Ortada) -->
+            <LinearLayout
+                android:id="@+id/navAdd"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/nav_item_selector"
+                android:padding="8dp">
+
+                <!-- Modern FAB benzeri görünüm -->
+                <FrameLayout
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/add_button_background">
+
+                    <ImageView
+                        android:id="@+id/iconAdd"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_add_modern"
+                        app:tint="@android:color/white"
+                        android:scaleType="centerInside" />
+
+                </FrameLayout>
+
+
+            </LinearLayout>
+
+            <!-- İşlemler -->
+            <LinearLayout
+                android:id="@+id/navTransactions"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/nav_item_selector"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/iconTransactions"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_receipt_outline"
+                    app:tint="@color/nav_icon_inactive"
+                    android:scaleType="centerInside" />
+
+            </LinearLayout>
+
+            <!-- Profil -->
+            <LinearLayout
+                android:id="@+id/navProfile"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="@drawable/nav_item_selector"
+                android:padding="12dp">
+
+                <ImageView
+                    android:id="@+id/iconProfile"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_person_outline"
+                    app:tint="@color/nav_icon_inactive"
+                    android:scaleType="centerInside" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</RelativeLayout>
