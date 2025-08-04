@@ -1,5 +1,6 @@
 package com.ncorp.muhasebeapp.data.model
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
@@ -8,27 +9,26 @@ import androidx.room.PrimaryKey
 
 // @Entity anotasyonu, bu sınıfın veritabanında bir tablo olacağını belirtir.
 // tableName ile bu tablonun adını "transactions" olarak belirliyoruz.
-@Entity(tableName = "transactions")
+@Entity(tableName = "transactions") // "transactions" adında tablo oluşturur
 data class Transaction(
+	@PrimaryKey(autoGenerate = true) // Otomatik artan ID (1,2,3,4...)
+	val id: Long = 0,
 
-	// @PrimaryKey, bu alanın tablonun birincil anahtarı olduğunu belirtir.
-	// autoGenerate = true dediğimiz için Room her işlem için ID'yi otomatik olarak verecek.
-	@PrimaryKey(autoGenerate = true)
-	val id: Int = 0,
+	val type: String, // "GELIR" veya "GİDER" yazısı
 
-	// type alanı işlemin türünü belirler: "income" (gelir) veya "expense" (gider)
-	val type: String,
+	@ColumnInfo(name = "amount") // Veritabanında "amount" sütunu olacak
+	val amount: Double, // Para miktarı (örn: 1500.50)
 
-	// amount, işlemin parasal tutarını ifade eder. Örneğin 1500.0 TL gibi.
-	val amount: Double,
+	@ColumnInfo(name = "category_id")
+	val categoryId: Long, // Hangi kategoriye ait (yemek, ulaşım vb.)
 
-	// category, işlemin ait olduğu kategoriyi belirtir. Örnek: "Market", "Kira", "Maaş"
-	val category: String,
+	@ColumnInfo(name = "account_id")
+	val accountId: Long, // Hangi hesaptan (nakit, banka vb.)
 
-	// date, işlemin hangi tarihte yapıldığını temsil eder.
-	// long türünde timestamp formatında tutulur (örneğin: 1691142342233)
-	val date: Long,
+	val description: String, // Açıklama metni
 
-	// note alanı, kullanıcıdan alınan açıklama ya da not bilgisini içerir.
-	val note: String
+	val date: Long, // Tarih (milisaniye cinsinden)
+
+	@ColumnInfo(name = "customer_id")
+	val customerId: Long? = null // Müşteri ID'si (opsiyonel)
 )

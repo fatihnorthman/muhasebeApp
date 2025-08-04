@@ -30,10 +30,10 @@
             android:layout_height="match_parent"
             android:orientation="horizontal"
             android:gravity="center"
-            android:weightSum="5"
+            android:weightSum="4"
             android:paddingHorizontal="16dp">
 
-            <!-- Ana Sayfa -->
+            <!-- Home -->
             <LinearLayout
                 android:id="@+id/navHome"
                 android:layout_width="0dp"
@@ -50,15 +50,15 @@
                     android:id="@+id/iconHome"
                     android:layout_width="28dp"
                     android:layout_height="28dp"
-                    android:src="@drawable/ic_home_filled"
+                    android:src="@drawable/ic_home_outline"
                     app:tint="@color/nav_icon_tint"
                     android:scaleType="centerInside" />
 
             </LinearLayout>
 
-            <!-- Keşfet -->
+            <!-- List -->
             <LinearLayout
-                android:id="@+id/navExplore"
+                android:id="@+id/navList"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -70,16 +70,17 @@
                 android:padding="12dp">
 
                 <ImageView
-                    android:id="@+id/iconExplore"
+                    android:id="@+id/iconList"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:src="@drawable/ic_explore_outline"
+
+                    android:src="@drawable/ic_list_outline"
                     app:tint="@color/nav_icon_inactive"
                     android:scaleType="centerInside" />
 
             </LinearLayout>
 
-            <!-- Ekle butonu (Ortada) -->
+            <!-- Add -->
             <LinearLayout
                 android:id="@+id/navAdd"
                 android:layout_width="0dp"
@@ -94,14 +95,14 @@
 
                 <!-- Modern FAB benzeri görünüm -->
                 <FrameLayout
-                    android:layout_width="48dp"
-                    android:layout_height="48dp"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
                     android:background="@drawable/add_button_background">
 
                     <ImageView
                         android:id="@+id/iconAdd"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_gravity="center"
                         android:src="@drawable/ic_add_modern"
                         app:tint="@android:color/white"
@@ -109,12 +110,11 @@
 
                 </FrameLayout>
 
-
             </LinearLayout>
 
-            <!-- İşlemler -->
+            <!-- Settings -->
             <LinearLayout
-                android:id="@+id/navTransactions"
+                android:id="@+id/navSettings"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
                 android:layout_weight="1"
@@ -126,33 +126,10 @@
                 android:padding="12dp">
 
                 <ImageView
-                    android:id="@+id/iconTransactions"
+                    android:id="@+id/iconSettings"
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:src="@drawable/ic_receipt_outline"
-                    app:tint="@color/nav_icon_inactive"
-                    android:scaleType="centerInside" />
-
-            </LinearLayout>
-
-            <!-- Profil -->
-            <LinearLayout
-                android:id="@+id/navProfile"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:clickable="true"
-                android:focusable="true"
-                android:background="@drawable/nav_item_selector"
-                android:padding="12dp">
-
-                <ImageView
-                    android:id="@+id/iconProfile"
-                    android:layout_width="26dp"
-                    android:layout_height="26dp"
-                    android:src="@drawable/ic_person_outline"
+                    android:src="@drawable/ic_settings_outline"
                     app:tint="@color/nav_icon_inactive"
                     android:scaleType="centerInside" />
 

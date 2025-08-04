@@ -2,38 +2,55 @@ package com.ncorp.muhasebeapp.data.dao
 
 import androidx.lifecycle.LiveData
 import androidx.room.*
+import com.ncorp.muhasebeapp.data.model.Account
+import com.ncorp.muhasebeapp.data.model.Category
 import com.ncorp.muhasebeapp.data.model.Transaction
 
-// DAO (Data Access Object), veritabanıyla nasıl etkileşime geçileceğini tanımlar.
-// Yani veritabanına nasıl veri ekleneceğini, silineceğini, güncelleneceğini ve listeleneceğini burada belirtiriz.
+// ===========================================
+// DAO İNTERFACE'LERİ (VERİTABANI ERİŞİM KATMANI)
+// ===========================================
 
+// TransactionDao - İşlemler için veritabanı işlemleri
 @Dao
 interface TransactionDao {
 
-	// Yeni bir işlem eklemek için kullanılır.
-	// onConflict = REPLACE: aynı ID'ye sahip bir kayıt varsa eskisini silip yenisini ekler.
-	@Insert(onConflict = OnConflictStrategy.REPLACE)
-	suspend fun insert(transaction: Transaction)
-
-	// Var olan bir işlemi güncellemek için kullanılır.
-	@Update
-	suspend fun update(transaction: Transaction)
-
-	// Belirli bir işlemi silmek için kullanılır.
-	@Delete
-	suspend fun delete(transaction: Transaction)
-
-	// Tüm işlemleri tarihine göre sıralı şekilde getirir.
-	// LiveData sayesinde bu liste otomatik olarak güncellenir (örneğin veri değiştiğinde ekran yenilenir).
+	// Tüm işlemleri getir (en yeniden eskiye doğru sıralı)
 	@Query("SELECT * FROM transactions ORDER BY date DESC")
-	fun getAllTransactions(): LiveData<List<Transaction>>
+	suspend fun getAllTransactions(): List<Transaction>
 
-	// Gelir türündeki tüm işlemlerin toplam miktarını hesaplar.
-	// NULL dönerse (veri yoksa) bile sorun yaşamamak için Double? (nullable) kullanıyoruz.
-	@Query("SELECT SUM(amount) FROM transactions WHERE type = 'income'")
-	fun getTotalIncome(): LiveData<Double?>
+	// Belirli bir tarih aralığındaki işlemleri getir
+	@Query("SELECT * FROM transactions WHERE date BETWEEN :startDate AND :endDate ORDER BY date DESC")
+	suspend fun getTransactionsByDateRange(startDate: Long, endDate: Long): List<Transaction>
 
-	// Gider türündeki işlemlerin toplamını hesaplar.
-	@Query("SELECT SUM(amount) FROM transactions WHERE type = 'expense'")
-	fun getTotalExpense(): LiveData<Double?>
+	// Gelir işlemlerini getir
+	@Query("SELECT * FROM transactions WHERE type = 'GELIR' ORDER BY date DESC")
+	suspend fun getIncomes(): List<Transaction>
+
+	// Gider işlemlerini getir
+	@Query("SELECT * FROM transactions WHERE type = 'GİDER' ORDER BY date DESC")
+	suspend fun getExpenses(): List<Transaction>
+
+	// Toplam gelir hesapla
+	@Query("SELECT SUM(amount) FROM transactions WHERE type = 'GELIR'")
+	suspend fun getTotalIncome(): Double?
+
+	// Toplam gider hesapla
+	@Query("SELECT SUM(amount) FROM transactions WHERE type = 'GİDER'")
+	suspend fun getTotalExpense(): Double?
+
+	// Yeni işlem ekle
+	@Insert
+	suspend fun insertTransaction(transaction: Transaction): Long
+
+	// İşlem güncelle
+	@Update
+	suspend fun updateTransaction(transaction: Transaction)
+
+	// İşlem sil
+	@Delete
+	suspend fun deleteTransaction(transaction: Transaction)
+
+	// ID'ye göre işlem getir
+	@Query("SELECT * FROM transactions WHERE id = :id")
+	suspend fun getTransactionById(id: Long): Transaction?
 }

@@ -2,74 +2,32 @@
 <navigation
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/nav_graph"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
     app:startDestination="@id/homeFragment">
 
     <fragment
         android:id="@+id/homeFragment"
         android:name="com.ncorp.muhasebeapp.view.HomeFragment"
-        android:label="Anasayfa" >
-
-        <action tools:layout="@layout/fragment_home"
-            android:id="@+id/action_home_to_transactions"
-            app:destination="@id/transactionListFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
-
-        <action tools:layout="@layout/fragment_home"
-            android:id="@+id/action_home_to_settings"
-            app:destination="@id/settingsFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
-    </fragment>
+        android:label="Anasayfa"
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/transactionListFragment"
         android:name="com.ncorp.muhasebeapp.view.TransactionListFragment"
-        android:label="İşlemler" >
-
-        <action tools:layout="@layout/fragment_transaction_list"
-            android:id="@+id/action_transactions_to_home"
-            app:destination="@id/homeFragment"
-            app:enterAnim="@anim/slide_in_left"
-            app:exitAnim="@anim/slide_out_right"
-            app:popEnterAnim="@anim/slide_in_right"
-            app:popExitAnim="@anim/slide_out_left" />
-
-        <action tools:layout="@layout/fragment_transaction_list"
-            android:id="@+id/action_transactions_to_settings"
-            app:destination="@id/settingsFragment"
-            app:enterAnim="@anim/slide_in_right"
-            app:exitAnim="@anim/slide_out_left"
-            app:popEnterAnim="@anim/slide_in_left"
-            app:popExitAnim="@anim/slide_out_right" />
-    </fragment>
+        android:label="İşlemler"
+        tools:layout="@layout/fragment_transaction_list" />
 
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.ncorp.muhasebeapp.view.SettingsFragment"
-        android:label="Ayarlar" >
+        android:label="Ayarlar"
+        tools:layout="@layout/fragment_settings" />
 
-        <action tools:layout="@layout/fragment_settings"
-            android:id="@+id/action_settings_to_home"
-            app:destination="@id/homeFragment"
-            app:enterAnim="@anim/slide_in_left"
-            app:exitAnim="@anim/slide_out_right"
-            app:popEnterAnim="@anim/slide_in_right"
-            app:popExitAnim="@anim/slide_out_left" />
-
-        <action tools:layout="@layout/fragment_settings"
-            android:id="@+id/action_settings_to_transactions"
-            app:destination="@id/transactionListFragment"
-            app:enterAnim="@anim/slide_in_left"
-            app:exitAnim="@anim/slide_out_right"
-            app:popEnterAnim="@anim/slide_in_right"
-            app:popExitAnim="@anim/slide_out_left" />
-    </fragment>
+    <fragment
+        android:id="@+id/addTransactionFragment"
+        android:name="com.ncorp.muhasebeapp.view.AddTransactionFragment"
+        android:label="İşlem Ekle"
+        tools:layout="@layout/fragment_add_transaction" />
 
 </navigation>
